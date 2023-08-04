@@ -62,5 +62,3 @@ PAINEL CSV:
 
 USUÁRIOS DO SISTEMA:
 1. Adicionar botão para adicionar/atualizar/excluir usuários do sistema.
-
-Essas são as alterações sugeridas pela professora Kele para aprimorar o projeto. Certifique-se de implementá-las para melhorar a funcionalidade e a usabilidade do sistema.
