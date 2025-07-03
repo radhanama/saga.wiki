@@ -1,75 +1,49 @@
-# Gerdisc
+# SAGA – Sistema de Acompanhamento e Gestão Acadêmica
 
 ## Breve Descrição
-O **Gerdisc** é um sistema web voltado para a gestão acadêmica de programas de pós-graduação, com ênfase no gerenciamento de estudantes, dissertações, projetos de pesquisa, professores e demais informações correlatas.  
-- **Função Principal:** Gerenciamento completo de dados acadêmicos, substituindo processos manuais (como planilhas) por uma solução integrada.  
-- **Funções Específicas:**  
-  - Operações de CRUD (criar, ler, atualizar, excluir) para usuários, estudantes, professores, dissertações, extensões, projetos, linhas de pesquisa e disciplinas.  
-  - Importação de dados via arquivos CSV (estudantes e matérias cursadas).  
-  - Geração de relatórios customizados e notificação de datas importantes (ex: defesa e qualificação).  
-  - Dashboard com painéis específicos para coordenadores e estudantes, além de telas para consulta e atualização de perfis.  
-- **Público-Alvo:**  
-  - **Coordenadores:** Responsáveis por gerenciar o cadastro e as informações acadêmicas, elaborar relatórios e acompanhar o desempenho dos alunos.  
-  - **Estudantes:** Usuários que acompanham suas informações acadêmicas, prazos e notificações, além de ter acesso a detalhes sobre dissertações e extensões.  
-  - **Professores e Orientadores:** Que precisam atualizar e gerenciar seus dados, bem como acompanhar os projetos e dissertações dos alunos.  
-- **Natureza do Programa:**  
-  - Trata-se de um módulo de sistema em desenvolvimento, com funcionalidades já implementadas e outras em progresso, servindo como prova de conceito e ferramenta utilitária para a gestão acadêmica.  
-- **Ressalvas:**  
-  - O sistema ainda apresenta limitações conhecidas (como a ausência de algumas telas, validações específicas e testes completos) e pode requerer configurações adicionais (ex.: ajustes no CSV e mensagens de erro mais claras) para uso em ambiente de produção.
 
----
+* **Função principal**: centralizar e automatizar a gestão acadêmica de programas de pós‑graduação.
+* **Funções específicas**: criação, organização, manutenção e consulta de cadastros (estudantes, professores, pesquisadores externos, cursos, linhas e projetos), registro de orientações com anexos, definição e prorrogação de prazos de qualificação/defesa, importação de estudantes e disciplinas via CSV, exportação de estudantes, professores e extensões em CSV e envio automático de e‑mails de notificação.
+* **Usuários‑alvo**: administradores (secretarias e coordenação), professores (orientadores/docentes), estudantes (mestrandos/doutorandos) e pesquisadores externos (colaboradores).
+* **Natureza**: ferramenta utilitária em evolução, construída como aplicação web em camadas (ASP.NET 8 + React) com API REST, já em ambiente piloto.
+* **Ressalvas**: requer navegadores modernos, arquivos CSV no modelo oficial e perfis de acesso corretos; tentativas de acesso não autorizado resultam em bloqueio e mensagem de permissão negada.
 
 ## Visão de Projeto
 
-Esta seção apresenta cenários que ilustram tanto as intenções do projeto quanto o uso esperado, orientando seu desenvolvimento e evolução.
+---
 
-### Cenário Positivo 1
-**Contexto:**  
-Um coordenador acessa o sistema Gerdisc para gerenciar os dados dos alunos. Após realizar o login com suas credenciais, ele é direcionado para a tela principal onde encontra painéis distintos para cada funcionalidade (estudantes, professores, dissertações, projetos, etc.).  
-**Fluxo:**  
-1. O coordenador seleciona o painel de estudantes e visualiza a lista completa de alunos cadastrados.  
-2. Clica em “Novo Estudante” e preenche o formulário com as informações necessárias, tais como matrícula, CPF, nome, e-mail, entre outros.  
-3. Após confirmar o cadastro, uma mensagem de sucesso é exibida e o novo aluno é automaticamente adicionado à lista.  
-4. O coordenador ainda pode importar dados via CSV, gerar relatórios e acessar outras funcionalidades, tudo de forma integrada e intuitiva.  
-**Resultado Esperado:**  
-O sistema executa todas as operações sem erros, demonstrando uma interface amigável e funcional que atende às necessidades do coordenador.
+### Cenário Positivo 1 (i.e. cenário que dá certo)
+
+A administradora **Carla** acessa o menu "Importar CSV → Estudantes", faz upload do arquivo‑modelo com 60 ingressantes e confirma. O SAGA valida o conteúdo, cria os usuários, envia as credenciais por e‑mail e exibe um relatório de sucesso.
 
 ### Cenário Positivo 2
-**Contexto:**  
-Um estudante realiza o login no Gerdisc e acessa seu perfil para acompanhar suas informações acadêmicas.  
-**Fluxo:**  
-1. O estudante entra no sistema e é direcionado para um dashboard personalizado.  
-2. Ele navega até o seu perfil, onde encontra detalhes atualizados como dados pessoais, disciplinas cursadas, dissertações associadas e prorrogações registradas.  
-3. O estudante utiliza o sistema para consultar notificações sobre datas importantes (defesa e qualificação) e também para realizar pedidos de prorrogação, se necessário.  
-4. A interface exibe as informações de forma clara, com as datas formatadas corretamente e os botões intuitivos para editar ou consultar dados adicionais.  
-**Resultado Esperado:**  
-O estudante consegue interagir de forma eficiente com o sistema, encontrando rapidamente as informações que precisa e realizando suas solicitações sem dificuldades.
 
-### Cenário Negativo 1
-**Contexto:**  
-Durante o cadastro de um novo aluno, o coordenador tenta importar um arquivo CSV com dados de estudantes.  
-**Fluxo:**  
-1. O coordenador seleciona a opção de importar dados via CSV, mas o arquivo contém informações com formatação inadequada (por exemplo, campos com CPF duplicado ou data em formato incorreto).  
-2. O sistema processa o arquivo e identifica erros de validação, retornando mensagens genéricas que não especificam exatamente qual campo está incorreto.  
-3. Sem uma orientação clara sobre como corrigir os erros, o coordenador fica inseguro sobre a integridade dos dados importados e precisa realizar diversas tentativas de correção manualmente.  
-**Resultado Esperado (Negativo):**  
-O problema evidencia a necessidade de aprimorar as validações, mensagens de erro e a interface de importação CSV para evitar confusões e perda de tempo.
+O professor **Luis** registra o andamento de uma orientação: em "Orientações → Projeto XYZ" ele clica em "Adicionar reunião", descreve o encontro, anexa o PDF do resumo e salva. O aluno visualiza as observações imediatamente.
+
+### Cenário Positivo 3
+
+A administradora **Marina** acessa "Exportar CSV → Professores" e gera o arquivo contendo todas as informações cadastradas. O documento é enviado à coordenação para conferência dos dados.
+
+### Cenário Positivo 4
+
+A estudante **Joana** recebe automaticamente um e‑mail avisando que sua data de defesa se aproxima em 30 dias. Assim ela e seu orientador podem se preparar com antecedência.
+
+### Cenário Negativo 1 (i.e. cenário que expõe uma limitação conhecida e esperada do programa)
+
+A professora **Ana** tenta gerar um relatório completo de orientações para enviar à coordenação. O sistema informa que a funcionalidade de relatórios detalhados ainda não está disponível e oferece apenas a exportação simples em CSV.
 
 ### Cenário Negativo 2
-**Contexto:**  
-Um professor tenta atualizar seu perfil no sistema, mas enfrenta dificuldades devido a limitações na interface de edição.  
-**Fluxo:**  
-1. O professor acessa o painel de professores e seleciona a opção para editar suas informações.  
-2. Durante a atualização, alguns campos importantes (como CPF e matrícula) não permitem a edição ou não validam corretamente os dados inseridos, o que impede a conclusão da atualização.  
-3. O sistema retorna uma mensagem de erro sem indicar claramente o que precisa ser corrigido, deixando o professor sem saber como proceder.  
-**Resultado Esperado (Negativo):**  
-Este cenário evidencia falhas na interface de edição e na validação dos dados, sugerindo a necessidade de melhorias para garantir uma experiência de usuário mais consistente e informativa.
 
----
+A estudante **Joana** deseja alterar seu telefone em "Meu perfil", mas a interface não permite editar dados pessoais. Ela precisa solicitar que a secretaria realize a atualização.
+
+### Cenário Negativo 3
+
+O professor **Luis** procura por projetos específicos utilizando filtros, porém a tabela de listagem não possui essa funcionalidade. Ele precisa percorrer diversas páginas para encontrar o registro desejado.
 
 ## Documentação Técnica do Projeto
 
-Esta seção reúne as informações técnicas necessárias para quem deseja reutilizar ou evoluir o Gerdisc.
+
+Esta seção reúne as informações técnicas necessárias para quem deseja reutilizar ou evoluir o SAGA.
 
 ### Especificação de Requisitos Funcionais e Não-Funcionais
 - **Funcionais:**
@@ -109,71 +83,140 @@ Esta seção reúne as informações técnicas necessárias para quem deseja reu
   - Código comentado conforme as boas práticas para facilitar a manutenção e a evolução.
   - Diretivas e configurações específicas (ex.: Dockerfiles, scripts de migração) documentados para facilitar o setup do ambiente de desenvolvimento.
 
----
 
 ## Manual de Utilização para Usuários Contemplados
 
-Esta seção oferece um guia detalhado para cada tipo de usuário (coordenadores, estudantes e professores), demonstrando como utilizar as principais funções do sistema.
+> O manual a seguir abrange **todas as funções previstas** para cada tipo de usuário.
 
-### Guia de Instruções – Coordenador
+### Administrador
 
-**Tarefa A: Gerenciar Estudantes**  
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-1. **Login no Sistema:**  
-   - Acesse a URL: `https://spica.eic.cefet-rj.br/gerdisc/`  
-   - Insira suas credenciais e clique em "Login".  
-2. **Acessar o Painel de Estudantes:**  
-   - Após o login, clique na seção “Estudantes” no dashboard principal.  
-3. **Cadastrar um Novo Estudante:**  
-   - Clique no botão “Novo Estudante”.  
-   - Preencha o formulário com as informações (Matrícula, CPF, Nome, E-mail, Data de Nascimento, etc.) seguindo a ordem indicada no manual do usuário.  
-   - Clique em “Salvar” e aguarde a confirmação de cadastro.  
-4. **Importar Dados via CSV:**  
-   - Selecione a opção “Carregar CSV”.  
-   - Escolha o arquivo CSV formatado corretamente e clique em “Carregar”.  
-   - Verifique as mensagens de sucesso ou erro na tela.
+```
+{ 
+  Guia de Instruções:
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  Para CADASTRAR USUÁRIO faça:
+    Passo 1: "Usuários" → "Novo usuário".
+    Passo 2: Escolha o tipo e preencha os campos.
+    Passo 3: Confirme; credenciais enviadas por e‑mail.
 
-**Exceções ou Potenciais Problemas:**  
-- **CSV com erros:**  
-  - Se o sistema indicar erros de validação, revise o arquivo CSV para corrigir formatações incorretas ou dados duplicados.  
-- **Falha no Cadastro:**  
-  - Caso algum campo não seja aceito (ex.: CPF inválido), o sistema exibirá uma mensagem de erro específica. Siga as instruções para corrigir o dado e tente novamente.
+  Exceções ou potenciais problemas:
+  ---
+  Se o e‑mail já existir
+     Então faça: utilize "Redefinir senha".
 
-### Guia de Instruções – Estudante
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  Para EDITAR ou REMOVER USUÁRIO faça:
+    Passo 1: "Usuários" → pesquise pelo nome.
+    Passo 2: Clique no ícone de edição ou remoção.
+    Passo 3: Confirme a operação.
 
-**Tarefa B: Consultar Perfil e Notificações**  
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-1. **Login no Sistema:**  
-   - Acesse a URL e insira suas credenciais fornecidas pelo coordenador.  
-2. **Acessar o Dashboard Pessoal:**  
-   - Após o login, você será direcionado para sua página inicial, onde poderá ver notificações sobre datas de defesa, qualificação e prorrogações.  
-3. **Visualizar Perfil:**  
-   - Clique no ícone ou link que leva ao seu perfil para visualizar informações pessoais, histórico acadêmico e detalhes de dissertações ou extensões.  
-4. **Solicitar Prorrogação:**  
-   - Caso precise de uma prorrogação, clique na opção “Novo Pedido de Prorrogação”, preencha o formulário e confirme sua solicitação.
+  Exceções ou potenciais problemas:
+  ---
+  Se o usuário estiver vinculado a registros críticos
+     Então faça: transfira ou arquive os registros antes de remover.
 
-**Exceções ou Potenciais Problemas:**  
-- **Dados Desatualizados:**  
-  - Se as informações apresentadas estiverem incorretas, entre em contato com o coordenador para solicitar atualização.  
-- **Erro de Notificação:**  
-  - Se não receber notificações importantes, verifique se há algum problema de conexão ou entre em contato com o suporte técnico.
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  Para GERENCIAR CURSOS, LINHAS, PROJETOS ou ORIENTAÇÕES faça:
+    Passo 1: Acesse o módulo correspondente no menu.
+    Passo 2: Utilize "Criar", "Editar" ou "Remover" conforme necessidade.
+    Passo 3: Salve para aplicar alterações.
 
-### Guia de Instruções – Professor/Orientador
+  Exceções ou potenciais problemas:
+  ---
+  Se ocorrer erro de integridade
+     É porque: existem referências pendentes; ajuste relacionamentos antes de excluir.
 
-**Tarefa C: Atualizar Perfil e Gerenciar Informações Pessoais**  
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-1. **Login no Sistema:**  
-   - Acesse o Gerdisc e insira suas credenciais.  
-2. **Acessar a Seção de Professores:**  
-   - No painel principal, clique na seção “Professores”.  
-3. **Editar Perfil:**  
-   - Selecione o professor desejado e clique no ícone de edição.  
-   - Atualize os campos necessários (CPF, Matrícula, e-mail, etc.) e clique em “Atualizar”.  
-4. **Verificar Mensagens de Sucesso:**  
-   - Confirme se as alterações foram salvas com sucesso por meio da mensagem exibida.
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  Para IMPORTAR REGISTROS VIA CSV faça:
+    Passo 1: "Importar CSV".
+    Passo 2: Selecione o tipo de registro e faça upload do modelo preenchido.
+    Passo 3: Revise a pré‑visualização e conclua.
 
-**Exceções ou Potenciais Problemas:**  
-- **Problemas de Validação:**  
-  - Se o sistema não aceitar a alteração de determinados campos, verifique as regras de validação e ajuste os dados conforme indicado pela mensagem de erro.  
-- **Dificuldade de Acesso:**  
-  - Em caso de falha no acesso ou na atualização, contate o suporte técnico para resolução.
+  Exceções ou potenciais problemas:
+  ---
+  Se o arquivo estiver mal‑formatado
+     Então faça: corrija conforme o relatório de erros e tente novamente.
+
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  Para EXPORTAR REGISTROS VIA CSV faça:
+    Passo 1: "Exportar CSV".
+    Passo 2: Escolha o tipo de registro e filtros.
+    Passo 3: Clique em "Gerar" e baixe o arquivo.
+
+  Exceções ou potenciais problemas:
+  ---
+  Se não retornar dados
+     É porque: não há registros dentro do filtro; ajuste critérios.
+
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  Para DEFINIR PRAZO DE QUALIFICAÇÃO ou DEFESA faça:
+    Passo 1: "Prazos" → "Novo".
+    Passo 2: Selecione o estudante e a data limite.
+    Passo 3: Salve para notificar o aluno.
+
+  Exceções ou potenciais problemas:
+  ---
+  Se o prazo conflitar com outro
+     Então faça: escolha nova data ou trate sobreposição com coordenação.
+
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  Para REGISTRAR EXTENSÃO DE PRAZO faça:
+    Passo 1: "Extensões" → "Nova".
+    Passo 2: Informe o estudante, o tipo (Defesa ou Qualificação) e a quantidade de dias.
+    Passo 3: Salve para atualizar as datas do aluno.
+
+  Exceções ou potenciais problemas:
+  ---
+  Se o número de dias for inválido
+     Então faça: corrija antes de salvar.
+
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  Para REDEFINIR SENHA DE USUÁRIO faça:
+    Passo 1: "Usuários" → escolha o usuário.
+    Passo 2: Clique em "Redefinir senha".
+    Passo 3: Confirme; nova senha enviada por e‑mail.
+
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  Para ATRIBUIR ORIENTADOR A PROJETO faça:
+    Passo 1: "Projetos" → selecione o projeto.
+    Passo 2: Clique em "Definir orientador".
+    Passo 3: Escolha o professor e salve.
+}
+```
+
+### Professor
+
+```
+{ 
+  Guia de Instruções:
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  Para CONSULTAR PROJETOS e ORIENTANDOS faça:
+    Passo 1: "Projetos" ou "Orientações".
+    Passo 2: Use filtros se necessário.
+
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  Para REGISTRAR ORIENTAÇÃO faça:
+    Passo 1: "Orientações" → selecione projeto.
+    Passo 2: "Adicionar reunião" → descreva resumo e anexe arquivos.
+    Passo 3: Salve para notificar o aluno.
+
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  Para ACOMPANHAR PRAZOS faça:
+    Passo 1: "Prazos".
+}
+```
+
+### Aluno
+
+```
+{ 
+  Guia de Instructions:
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  Para VISUALIZAR DADOS PESSOAIS faça:
+    Passo 1: "Meu perfil".
+
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  Para ACOMPANHAR ORIENTAÇÕES, CURSOS e PRAZOS faça:
+    Passo 1: Painel inicial; utilize abas "Orientações", "Disciplinas" e "Prazos".
+}
+```
